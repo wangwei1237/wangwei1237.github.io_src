@@ -17,7 +17,8 @@ BOOKS=('chaos-engineering'
 'LLM_in_Action'
 'introduction_to_probability_and_statistics'
 'Skills-Test-Specification'
-'software-architecture-hard-parts-zh')
+'software-architecture-hard-parts-zh'
+'long-qian-shi-san-ri')
 
 mkdir -p ${ROOT_PATH}/books && cd ${ROOT_PATH}/books
 URL=""

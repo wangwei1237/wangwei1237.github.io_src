@@ -17,7 +17,10 @@ BOOKS=('chaos-engineering'
 'LLM_in_Action'
 'introduction_to_probability_and_statistics'
 'Skills-Test-Specification'
-'software-architecture-hard-parts-zh')
+'software-architecture-hard-parts-zh'
+'long-qian-shi-san-ri')
+
+test -s "$ROOT_PATH/books/long-qian-shi-san-ri/index.html" && test -s "$ROOT_PATH/books/long-qian-shi-san-ri/release-version.txt" || exit 1
 
 cd public
 for ((i=0; i <${#BOOKS[@]}; i++))
@@ -31,6 +34,8 @@ book2="\ \ <url><loc>https://wangwei1237.github.io/monolith-to-microservices/</l
 sed -i "4 i ${book1} " sitemap.xml
 
 sed -i "4 i ${book2} " sitemap.xml
+
+sed -i '4 i \  <url><loc>https://wangwei1237.github.io/long-qian-shi-san-ri/</loc></url>' sitemap.xml
 
 cp sitemap.xml bd_sitemap.xml && sed -i "s/github.io/gitee.io/g" bd_sitemap.xml
 cp monolith-to-microservices/sitemap.xml m2m_sitemap.xml

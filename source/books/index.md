@@ -4,6 +4,12 @@ date: 2020-06-17 16:50:12
 ---
 ## 原创
 {% valkyrurl
+[url=/long-qian-shi-san-ri/]
+[title="龙潜十三日"]
+[desc="洪熙元年大明宫变与千里奔丧风云录"]
+%}
+
+{% valkyrurl
 [url=/software-architecture-hard-parts-zh/]
 [title="Software Architecture: The Hard Parts（中文版）"]
 [avatar=/software-architecture-hard-parts-zh/images/cover.png]
