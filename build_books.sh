@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if [ $# -ne 1 ]
 then
@@ -20,14 +21,13 @@ BOOKS=('chaos-engineering'
 'software-architecture-hard-parts-zh'
 'long-qian-shi-san-ri')
 
-mkdir -p ${ROOT_PATH}/books && cd ${ROOT_PATH}/books
-URL=""
-DOWNLOAD_URL=""
+mkdir -p "$ROOT_PATH/books"
+cd "$ROOT_PATH/books"
 
-for ((i=0; i <${#BOOKS[@]}; i++))
-do
-    echo build book: ${BOOKS[i]}
-    URL="https://api.github.com/repos/wangwei1237/${BOOKS[i]}/releases/latest"
-    DOWNLOAD_URL=$(curl -H "Accept: application/vnd.github.v3+json" $URL | grep "${BOOKS[i]}.tar.gz" | grep 'browser_download_url' | cut -d'"' -f4)
-    wget $DOWNLOAD_URL --no-check-certificate && tar xzvf ${BOOKS[i]}.tar.gz
+for book in "${BOOKS[@]}"; do
+    archive="$book.tar.gz"
+    url="https://github.com/wangwei1237/$book/releases/latest/download/$archive"
+    echo "Downloading $book"
+    curl --fail --location --silent --show-error --retry 3 --output "$archive" "$url"
+    tar -xzf "$archive"
 done
